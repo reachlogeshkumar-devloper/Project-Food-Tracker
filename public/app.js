@@ -426,7 +426,7 @@ async function selectFood(foodId) {
         if (liquidStyleFoods.includes(foodName)) {
 
             selectedServings = allServings.filter(serving =>
-                ["MILLILITER", "CUP", "BOWL"].includes(serving.unit)
+                ["GRAM", "CUP", "BOWL"].includes(serving.unit)
             );
 
         } else if (selectedFood.caloriesPer100g != null) {

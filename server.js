@@ -229,7 +229,6 @@ app.post("/auth/login", async (req, res) => {
 
     } catch (error) {
         console.error("Login error:", error);
-
         res.status(500).json({
             message: "Unable to login"
         });
@@ -287,7 +286,7 @@ app.post("/meals", authenticateToken, async (req, res) => {
                 message: "Serving not found"
             });
         }
-
+        console.log("POST MEALS VALIDATION REACHED");
         const food = serving.food;
         const selectedQuantity = Number(quantity);
 
@@ -755,6 +754,11 @@ app.put("/meals/:id", authenticateToken, async (req, res) => {
 
         const food = serving.food;
         const selectedQuantity = Number(quantity);
+
+        console.log("Serving measurement:", {
+    gramsPerServing: serving.gramsPerServing,
+    millilitersPerServing: serving.millilitersPerServing
+});
 
         const hasGrams = serving.gramsPerServing !== null;
         const hasMilliliters = serving.millilitersPerServing !== null;
