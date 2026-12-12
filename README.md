@@ -15,7 +15,7 @@ A full-stack food and calorie tracking application that helps users record their
 - **Calorie Calculation:** Calculate calories based on the selected food, serving size, and quantity.
 - **Daily Calorie Summary:** View total calorie intake for a selected date.
 - **User Profile:** View and update profile information, including body weight.
-- **User-specific Data:** Each authenticated user can access and manage their own meal records.
+- **User-specific Data:** Authenticated users can access and manage their own meal records.
 
 ## Technology Stack
 
@@ -25,10 +25,11 @@ A full-stack food and calorie tracking application that helps users record their
 | Node.js | Backend runtime |
 | Express.js | Server and REST API development |
 | MySQL | Relational database |
-| Prisma ORM | Database access and migrations |
-| JWT | Authentication |
+| Prisma ORM | Database access, schema management, and migrations |
+| MariaDB Adapter | Connects Prisma Client to MySQL |
+| JWT | User authentication |
 | bcryptjs | Password hashing |
-| HTML, CSS, JavaScript | Frontend |
+| HTML, CSS, JavaScript | Frontend development |
 | Git & GitHub | Version control |
 
 ## Project Structure
@@ -52,13 +53,42 @@ Project-Food-Tracker/
 │   ├── profile.js
 │   └── style.css
 │
+├── src/
+│   ├── controllers/
+│   │   ├── authController.js
+│   │   ├── foodController.js
+│   │   ├── mealController.js
+│   │   └── profileController.js
+│   │
+│   ├── middleware/
+│   │   └── authMiddleware.js
+│   │
+│   └── routes/
+│       ├── authRoutes.js
+│       ├── foodRoutes.js
+│       ├── mealRoutes.js
+│       └── profileRoutes.js
+│
 ├── .env.example
 ├── .gitignore
 ├── package.json
+├── package-lock.json
 ├── prisma7.config.ts
 ├── prismaClient.js
+├── README.md
 └── server.js
 ```
+
+## Backend Architecture
+
+The backend follows a modular architecture that separates API routes, business logic, authentication, and database operations.
+
+- **Routes (`src/routes/`):** Define API endpoints and connect incoming requests to the appropriate controller functions.
+- **Controllers (`src/controllers/`):** Handle request validation, business logic, database operations, and HTTP responses.
+- **Middleware (`src/middleware/`):** Verifies JWT access tokens and protects routes that require authentication.
+- **Prisma (`prisma/`):** Contains the database schema, migration files, and food catalogue seed script.
+- **Prisma Client (`prismaClient.js`):** Initializes Prisma Client using the MariaDB adapter to communicate with the MySQL database.
+- **Server (`server.js`):** Initializes the Express application, configures middleware, serves frontend files, and mounts API routes.
 
 ## Getting Started
 
@@ -107,12 +137,12 @@ Copy-Item .env.example .env
 Open `.env` and configure your own database credentials and JWT secret:
 
 ```env
-DATABASE_URL="mysql://USER:PASSWORD@localhost:4407/food_tracker_db"
+DATABASE_URL="mysql://USER:PASSWORD@localhost:3306/food_tracker_db"
 JWT_SECRET=replace_with_a_strong_random_secret
 JWT_EXPIRES_IN=1d
 ```
 
-Replace `USER` and `PASSWORD` with your MySQL credentials. Change port `4407` if your MySQL server uses a different port.
+Replace `USER` and `PASSWORD` with your MySQL credentials. Change port `3306` if your MySQL server uses a different port.
 
 **Important:** Never upload your actual `.env` file or expose your database password or JWT secret.
 
@@ -154,14 +184,16 @@ http://localhost:3000
 | GET | `/foods/:id` | Retrieve a food item |
 | GET | `/foods/:id/servings` | Retrieve food serving options |
 | POST | `/meals` | Add a meal |
-| GET | `/meals` | Retrieve the user's meals |
+| GET | `/meals` | Retrieve the authenticated user's meals |
 | PUT | `/meals/:id` | Update a meal |
 | DELETE | `/meals/:id` | Delete a meal |
 | GET | `/meals/total-calories` | Retrieve daily calorie total |
 | GET | `/profile` | Retrieve user profile |
 | PUT | `/profile` | Update user profile |
 
-Protected endpoints require a valid JWT access token in the Authorization header:
+### Authentication
+
+The meal and profile endpoints are protected and require a valid JWT access token in the Authorization header.
 
 ```text
 Authorization: Bearer YOUR_TOKEN
@@ -180,11 +212,17 @@ Through this project, I gained practical experience in:
 - Implementing CRUD operations.
 - Validating API inputs and handling errors.
 - Connecting frontend functionality with backend APIs.
+- Organizing backend code using a modular architecture.
 
 ## Future Improvements
 
-This project can be extended with additional nutrition and fitness tracking features in future versions.
+Planned enhancements for future versions:
+
+- **Activity Tracking:** Allow users to record physical activities such as walking, running, and cycling.
+- **Calories Burned:** Estimate calories burned based on activity duration, intensity, and user body weight.
+- **Nutrition Tracking:** Extend tracking beyond calories to include protein, carbohydrates, and fats.
+- **Progress Dashboard:** Provide visual summaries of daily and weekly calorie intake and activity progress.
 
 ---
 
-**Developed as a hands-on full-stack development project using JavaScript, Node.js, Express.js, MySQL, and Prisma.**
+**Developed as a hands-on full-stack development project using JavaScript, Node.js, Express.js, MySQL, and Prisma ORM.**
